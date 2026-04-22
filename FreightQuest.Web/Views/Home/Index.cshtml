@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>FreightQuest Dashboard</h2>
+<p class="text-muted">Global Logistics Management System</p>
+<hr />
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center border-secondary">
+            <div class="card-body">
+                <h3>@ViewBag.ClientCount</h3>
+                <p class="card-text">Clients</p>
+                <a asp-controller="Clients" asp-action="Index" class="btn btn-sm btn-outline-secondary">View All</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center border-secondary">
+            <div class="card-body">
+                <h3>@ViewBag.ContractCount</h3>
+                <p class="card-text">Contracts</p>
+                <a asp-controller="Contracts" asp-action="Index" class="btn btn-sm btn-outline-secondary">View All</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center border-success">
+            <div class="card-body">
+                <h3>@ViewBag.ActiveCount</h3>
+                <p class="card-text">Active Contracts</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center border-secondary">
+            <div class="card-body">
+                <h3>@ViewBag.RequestCount</h3>
+                <p class="card-text">Service Requests</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+@model IEnumerable<FreightQuest.Web.Models.Contract>
+@{
+    ViewData["Title"] = "Contracts";
+}
+
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Contracts</h2>
+    <a asp-action="Create" class="btn btn-primary">+ New Contract</a>
+</div>
+<hr />
+
+@* Search / Filter panel *@
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <label class="form-label">Start Date From</label>
+        <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">End Date To</label>
+        <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+            <option value="">All</option>
+            @foreach (var s in Enum.GetValues<FreightQuest.Web.Models.ContractStatus>())
+            {
+                <option value="@s" selected="@(ViewBag.Status?.ToString() == s.ToString())">@s</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-secondary">Search</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Client</th>
+            <th>Service Level</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Status</th>
+            <th>Agreement</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Client?.Name</td>
+                <td>@c.ServiceLevel</td>
+                <td>@c.StartDate.ToShortDateString()</td>
+                <td>@c.EndDate.ToShortDateString()</td>
+                <td>
+                    <span class="badge @(c.Status == FreightQuest.Web.Models.ContractStatus.Active ? "bg-success" :
+                                         c.Status == FreightQuest.Web.Models.ContractStatus.Expired ? "bg-danger" :
+                                         c.Status == FreightQuest.Web.Models.ContractStatus.OnHold ? "bg-warning text-dark" : "bg-secondary")">
+                        @c.Status
+                    </span>
+                </td>
+                <td>
+                    @if (c.SignedAgreementPath != null)
+                    {
+                        <a asp-action="DownloadAgreement" asp-route-id="@c.Id" class="btn btn-sm btn-outline-secondary">Download</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">None</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@c.Id" class="btn btn-sm btn-outline-secondary">Details</a>
+                    <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

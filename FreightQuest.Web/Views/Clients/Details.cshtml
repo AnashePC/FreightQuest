@@ -1,0 +1,42 @@
+@model FreightQuest.Web.Models.Client
+@{
+    ViewData["Title"] = "Client Details";
+}
+
+<h2>@Model.Name</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Contact Details</dt>
+    <dd class="col-sm-9">@Model.ContactDetails</dd>
+    <dt class="col-sm-3">Region</dt>
+    <dd class="col-sm-9">@Model.Region</dd>
+</dl>
+
+<h4 class="mt-4">Contracts</h4>
+<table class="table table-bordered table-sm">
+    <thead class="table-light">
+        <tr>
+            <th>Service Level</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Contracts)
+        {
+            <tr>
+                <td>@c.ServiceLevel</td>
+                <td>@c.StartDate.ToShortDateString()</td>
+                <td>@c.EndDate.ToShortDateString()</td>
+                <td>@c.Status</td>
+                <td><a asp-controller="Contracts" asp-action="Details" asp-route-id="@c.Id">View</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>

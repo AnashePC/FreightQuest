@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "New Service Request";
+    var contractId = ViewBag.ContractId;
+    var rate       = (decimal)ViewBag.CurrentRate;
+}
+
+<h2>New Service Request</h2>
+<p class="text-muted">Contract #@contractId</p>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="alert alert-info">
+            <strong>Live USD/ZAR Rate:</strong> R @rate.ToString("N4") per USD
+        </div>
+
+        <form asp-action="Create" method="post">
+            <input type="hidden" name="contractId" value="@contractId" />
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Cost (USD)</label>
+                <input type="number" name="costUsd" id="costUsd" class="form-control"
+                       step="0.01" min="0.01" required />
+                <div class="form-text">
+                    Estimated ZAR: <strong id="zarEstimate">R 0.00</strong>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Request</button>
+            <a asp-controller="Contracts" asp-action="Details" asp-route-id="@contractId"
+               class="btn btn-outline-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // Live ZAR estimate as user types USD amount
+    const rate = @rate;
+    document.getElementById('costUsd').addEventListener('input', function () {
+        const usd = parseFloat(this.value) || 0;
+        const zar = (usd * rate).toFixed(2);
+        document.getElementById('zarEstimate').textContent = 'R ' + zar;
+    });
+</script>
+}
